@@ -29,5 +29,28 @@ heuristics (email, name, phone, zip, city, etc.) so values look sensible.
 - Dispatches `input` + `change` events so React/Vue/Angular pick up the value.
 - Purely local; no network, no data leaves the page.
 
+## Hotkey guard
+The hotkey does nothing while focus is in an input, textarea, select or
+contenteditable element. Click the page background first.
+
+## Run and test
+There is no build step and no test suite. To check syntax:
+
+```sh
+node --check fake-filler.user.js
+```
+
+Manual test: install the script, open any page with a form, press Ctrl+Shift+F.
+A toast in the bottom-right corner reports how many fields were filled.
+
+## Configuration
+No settings. Name lists, word lists and domains are constants at the top of
+`fake-filler.user.js`. Edit them to change the generated data.
+
+## Project layout
+- `fake-filler.user.js` - the whole userscript (metadata block plus one IIFE).
+- `okf/` - knowledge notes (architecture, commands, decisions).
+- `LICENSE` - MIT.
+
 ## License
 MIT.
