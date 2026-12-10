@@ -1,4 +1,4 @@
-> Maintained in [chirag127/fake-filler-userscript](https://github.com/chirag127/fake-filler-userscript). [Install](https://raw.githubusercontent.com/chirag127/fake-filler-userscript/main/fake-filler.user.js) · [Catalog](https://chirag127.github.io/userscripts/)
+> Maintained in [chirag127/fake-filler-userscript](https://github.com/chirag127/fake-filler-userscript). [Install](https://raw.githubusercontent.com/chirag127/fake-filler-userscript/main/fake-filler.user.js) · [Catalog](https://userscripts.oriz.in/)
 
 # fake-filler
 
