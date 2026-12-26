@@ -16,7 +16,7 @@ It matches `*://*/*`, runs at `document-idle`, and grants only `GM_registerMenuC
 1. A `keydown` listener catches Ctrl+Shift+F. It returns early if focus is in a form control or contenteditable.
 2. The menu command "Fill forms with fake data" calls the same `fillAll()`.
 3. `fillAll()` runs `fillOne()` on every `input, textarea, select`. Errors per field are swallowed.
-4. Radios are grouped by `name`. One radio per group is checked.
+4. Radios are grouped by `name`. One radio per group is checked, and each radio group contributes exactly one to the filled count (no double counting).
 5. `toast()` shows the filled count for 2 seconds.
 
 ## Field logic

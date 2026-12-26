@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fake Filler
 // @namespace    https://github.com/chirag127/userscripts
-// @version      0.1.0
+// @version      0.1.1
 // @description  Fill every form input/textarea/select on the page with realistic dummy data via a hotkey (Ctrl+Shift+F) or the userscript menu. Replaces the "Fake Filler" Chrome extension for quick form testing.
 // @author       chirag127
 // @match        *://*/*
@@ -131,9 +131,10 @@
 				}
 				return true;
 			case "radio":
-				// Group-aware: pick exactly one radio per name-group. Handled once
-				// per group in fillAll(); a lone/nameless radio just gets checked.
-				return true;
+				// Do not count here. Radios are counted once per name-group in
+				// fillAll()'s group loop, which keeps groups mutually exclusive.
+				// A lone/nameless radio forms its own single-member group there.
+				return false;
 			case "email":
 				setValue(el, email());
 				return true;

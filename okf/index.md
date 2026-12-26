@@ -10,4 +10,4 @@ description: Durable notes for the Fake Filler userscript.
 - [Commands](commands.md) - syntax check and manual test.
 - [Decisions](decisions.md) - design choices visible in the code.
 
-Shared workspace guidance lives in C:/ws/okf/index.md.
+All notes live in this repository's `okf/` directory.
