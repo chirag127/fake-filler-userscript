@@ -11,6 +11,7 @@ generated:
 
 - Native value setter plus `input`/`change` events, so React, Vue and Angular see the new value.
 - Radios are handled per name-group in `fillAll()` to keep groups mutually exclusive.
+- Radios return `false` from `fillOne()` so each radio name-group contributes exactly one to the filled count (no double counting).
 - The hotkey is ignored while typing, so Ctrl+Shift+F in a field is not hijacked.
 - No network access and no storage. Only `GM_registerMenuCommand` is granted.
 - Data comes from small built-in lists and reserved test domains such as example.com.
