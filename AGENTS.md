@@ -25,10 +25,17 @@ Syntax check (the only automated check):
 node --check fake-filler.user.js && echo OK
 ```
 
+Verification test (radio-group counting):
+
+```sh
+node test-radio-count.js
+```
+
 Healthy output:
 
 ```text
 OK
+PASS: radios counted once per name-group -> 3 fields (buggy would be 9)
 ```
 
 Manual test: install the raw file in Tampermonkey, Violentmonkey or

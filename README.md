@@ -34,10 +34,16 @@ The hotkey does nothing while focus is in an input, textarea, select or
 contenteditable element. Click the page background first.
 
 ## Run and test
-There is no build step and no test suite. To check syntax:
+There is no build step. To check syntax:
 
 ```sh
 node --check fake-filler.user.js
+```
+
+A verification test covers radio-group counting (each name-group counts once):
+
+```sh
+node test-radio-count.js
 ```
 
 Manual test: install the script, open any page with a form, press Ctrl+Shift+F.
