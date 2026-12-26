@@ -7,8 +7,14 @@
 // exactly one to the count in fillAll()'s group loop.
 //
 // Run: node test-radio-count.js
+// Fails without the fix: the source assertions below fail on the original
+// file (radio case returns `true`, @version is 0.1.0).
 
 "use strict";
+
+const fs = require("fs");
+const path = require("path");
+const source = fs.readFileSync(path.join(__dirname, "fake-filler.user.js"), "utf8");
 
 function pick(arr) {
 	return arr[Math.floor(Math.random() * arr.length)];
@@ -76,6 +82,16 @@ if (fixed !== expected) {
 }
 if (buggy === expected) {
 	console.error(`FAIL: buggy count (${buggy}) equals expected ${expected}; test cannot distinguish the fix`);
+	failures++;
+}
+
+// Source-level assertions: these fail on the original file before the fix.
+if (!source.includes("return false;")) {
+	console.error("FAIL: radio case in fillOne() does not return false");
+	failures++;
+}
+if (/@version\s+0\.1\.0/.test(source)) {
+	console.error("FAIL: @version still 0.1.0; should be bumped to 0.1.1");
 	failures++;
 }
 
